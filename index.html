@@ -144,3 +144,50 @@
 
     // mini explosion each NO click
     for(let i=0;i<15;i++){ explodeHeartAtYes(); }
+noPressCount++;
+    if(noPressCount === 4){ // after 4 NO presses, trigger full YES explosion
+      for(let i=0;i<120;i++){ explodeHeart(); }
+      setTimeout(()=>{ thankOverlay.style.display="flex"; }, 1800);
+    }
+  });
+
+  function explodeHeartAtYes(){
+    const heart=document.createElement("div");
+    heart.className="boom-heart";
+    heart.innerHTML="❤️";
+    const angle=Math.random()*2*Math.PI;
+    const distance=Math.random()*80+30; // small explosion
+    const rect = yesBtn.getBoundingClientRect();
+    const x0 = rect.left + rect.width/2;
+    const y0 = rect.top + rect.height/2;
+
+    heart.style.setProperty("--x", Math.cos(angle)*distance+"px");
+    heart.style.setProperty("--y", Math.sin(angle)*distance+"px");
+    heart.style.left = x0 + "px";
+    heart.style.top = y0 + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1500);
+  }
+
+  // YES button full explosion + overlay
+  yesBtn.addEventListener("click",()=>{
+    for(let i=0;i<120;i++){ explodeHeart(); }
+    setTimeout(()=>{ thankOverlay.style.display="flex"; }, 1800);
+  });
+
+  function explodeHeart(){
+    const heart=document.createElement("div");
+    heart.className="boom-heart";
+    heart.innerHTML="❤️";
+    const angle=Math.random()*2*Math.PI;
+    const distance=Math.random()*300+50;
+    heart.style.setProperty("--x", Math.cos(angle)*distance+"px");
+    heart.style.setProperty("--y", Math.sin(angle)*distance+"px");
+    heart.style.left="50%";
+    heart.style.top="50%";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1800);
+  }
+</script>
+</body>
+</html>
